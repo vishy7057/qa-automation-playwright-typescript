@@ -1,0 +1,83 @@
+QA-GoodLeap-Test — UI Automated Test Scenarios
+===============================================
+Target: https://www.saucedemo.com/
+Framework: Playwright (TypeScript)
+
+AUTHENTICATION (tests/auth.spec.ts)
+------------------------------------
+TC-AUTH-01  Valid credentials log in successfully
+            → Standard user logs in → redirected to /inventory, "Products" heading visible
+
+TC-AUTH-02  Locked-out user is blocked with error message
+            → locked_out_user logs in → error message contains "locked out"
+
+TC-AUTH-03  Invalid password shows mismatch error
+            → standard_user + wrong password → error visible
+
+TC-AUTH-04  Empty username field shows validation error
+            → Submit with blank username → "Username is required"
+
+TC-AUTH-05  Empty password field shows validation error
+            → Submit with blank password → "Password is required"
+
+TC-AUTH-06  Logout returns user to login page
+            → Burger menu → Logout → redirected to "/" → login button visible
+
+TC-AUTH-07  Unauthenticated direct navigation is blocked
+            → Navigate to /inventory.html directly → redirected to "/"
+
+
+INVENTORY / PRODUCT LISTING (tests/inventory.spec.ts)
+-------------------------------------------------------
+TC-INV-01  All 6 products are displayed on the inventory page
+
+TC-INV-02  Each product card shows name, description, price, and image
+
+TC-INV-03  Sort A→Z produces alphabetically ascending product list
+
+TC-INV-04  Sort Z→A produces alphabetically descending product list
+
+TC-INV-05  Sort Low→High produces price-ascending product list
+
+TC-INV-06  Sort High→Low produces price-descending product list
+
+TC-INV-07  Clicking a product name navigates to the product detail page
+            → Detail page name matches the clicked product name
+
+TC-INV-08  Adding two items increments cart badge to 2
+
+TC-INV-09  Removing an item from the inventory page decrements the cart badge
+
+
+SHOPPING CART (tests/cart.spec.ts)
+------------------------------------
+TC-CART-01  Cart is empty on fresh login (no cart badge visible)
+
+TC-CART-02  Item added from inventory appears in cart with correct name
+
+TC-CART-03  Adding 3 items results in 3 cart items
+
+TC-CART-04  Removing one item from cart reduces count to 1 and badge to "1"
+
+TC-CART-05  Cart count persists after navigating back to inventory
+
+TC-CART-06  Checkout button from cart navigates to /checkout-step-one
+
+
+CHECKOUT FLOW (tests/checkout.spec.ts)
+---------------------------------------
+TC-CHK-01  Valid shipping info (first name, last name, postal code) proceeds to step 2
+
+TC-CHK-02  Missing first name shows "First Name is required"
+
+TC-CHK-03  Missing last name shows "Last Name is required"
+
+TC-CHK-04  Missing postal code shows "Postal Code is required"
+
+TC-CHK-05  Order summary on step 2 shows the correct item name
+
+TC-CHK-06  Order summary displays subtotal, tax, and grand total lines
+
+TC-CHK-07  Finishing the order shows confirmation "Thank you for your order!"
+
+TC-CHK-08  Back-to-products after order completion clears the cart badge
